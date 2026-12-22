@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Live Chord Recognizer</title>
+</head>
+<body>
+  <main>
+    <h1>Live Chord Recognizer</h1>
+    <p class="sub">Chroma vector → orthogonal projection onto 24 chord subspaces → smallest residual wins.</p>
+
+    <section class="card">
+      <div class="row">
+        <button id="mic" class="primary">Start microphone</button>
+        <button id="stop">Stop</button>
+        <label class="btn">Analyze audio file<input id="file" type="file" accept="audio/*" hidden /></label>
+      </div>
+      <p id="status">Idle.</p>
+    </section>
+
+    <section class="card">
+      <div id="chord">–</div>
+      <div id="detail"></div>
+    </section>
+
+    <section class="card">
+      <div class="row">
+        <label>Method
+          <select id="method">
+            <option value="B">B: SVD-learned subspace</option>
+            <option value="A">A: hand-built subspace</option>
+            <option value="C">Baseline: cosine template</option>
+          </select>
+        </label>
+        <label>k = <b id="kv">3</b> <input id="k" type="range" min="1" max="4" value="3" /></label>
+        <label>Smoothing = <b id="wv">6</b> <input id="w" type="range" min="1" max="15" value="6" /></label>
+        <button id="rec" type="button">Use recommended k</button>
+      </div>
+      <p id="tip" class="tip"></p>
+      </div>
+      <p class="lbl">Chroma vector x</p><canvas id="cv1" height="110"></canvas>
+      <p class="lbl">Fit 1 − residual for the 24 chords (tallest = predicted)</p><canvas id="cv2" height="130"></canvas>
+      <p class="lbl">Recent chords</p><canvas id="cv3" height="46"></canvas>
+    </section>
+
+    <section class="card" id="segcard" hidden>
+      <p class="lbl">Chords in uploaded file</p>
+      <ol id="segs"></ol>
+    </section>
+  </main>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

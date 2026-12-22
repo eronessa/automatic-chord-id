@@ -1,0 +1,19 @@
+:root { --bg:#fafaf7; --fg:#1d1d1b; --mut:#6b6b66; --card:#fff; --bd:#dcdcd4; --ac:#2f6fed; --hi:#e8590c; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg:#161615; --fg:#ececE6; --mut:#9a9a93; --card:#1f1f1d; --bd:#34342f; --ac:#6b9bff; --hi:#ff9a52; }
+}
+body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.45 system-ui, sans-serif; }
+main { max-width:760px; margin:0 auto; padding:16px; }
+h1 { font-size:20px; margin:4px 0 2px; }
+.sub, .lbl, #status, #detail { color:var(--mut); font-size:13px; margin:6px 0; }
+.card { background:var(--card); border:1px solid var(--bd); border-radius:12px; padding:14px; margin-bottom:12px; }
+.row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+button, select, .btn { font:inherit; color:var(--fg); background:var(--card); border:1px solid var(--bd);
+  border-radius:8px; padding:8px 12px; cursor:pointer; }
+button.primary { background:var(--ac); border-color:var(--ac); color:#fff; }
+input[type=range] { accent-color:var(--ac); }
+#chord { font-size:76px; font-weight:700; text-align:center; line-height:1.1; }
+#detail { text-align:center; min-height:20px; }
+canvas { width:100%; display:block; }
+.tip { background:var(--bg); border-left:3px solid var(--ac); border-radius:4px; padding:8px 10px;
+  font-size:13px; color:var(--mut); margin:10px 0 0; }
